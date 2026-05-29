@@ -26,5 +26,5 @@ public class WasteCenter {
     private double latitude;
     private double longitude;
     private String phone;
-    private boolean active = true;
+    private Boolean active = true;
 }

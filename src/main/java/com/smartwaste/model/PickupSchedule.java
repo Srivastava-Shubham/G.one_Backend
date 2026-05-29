@@ -29,7 +29,7 @@ public class PickupSchedule {
     private LocalDateTime createdAt = LocalDateTime.now();
 
     // Link schedule to the user who booked it
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
     private User user;
 }

@@ -1,12 +1,8 @@
 package com.smartwaste.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
 
-// @Entity = this class maps to a database table
-// @Data (Lombok) = auto-generates getters, setters, toString
 @Entity
 @Table(name = "users")
 @Data
@@ -22,12 +18,24 @@ public class User {
     private String username;
 
     @Column(nullable = false)
-    private String password; // stored as bcrypt hash, never plain text
+    private String password;
 
-    @Column(unique = true)
     private String email;
-
-    private String fullName;
     private String phone;
-    private String role = "USER"; // USER or ADMIN
+
+    @Column(nullable = false)
+    private String role = "USER";
+
+    // NEW: gamification fields
+    @Column(nullable = false)
+    private Integer points = 0;
+
+    @Column(nullable = false)
+    private Integer level = 1;
+
+    @Column(nullable = false)
+    private Integer streak = 0;
+
+    @Column(nullable = false)
+    private Boolean active = true;
 }

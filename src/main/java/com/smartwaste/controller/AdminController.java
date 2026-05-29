@@ -264,7 +264,7 @@ public class AdminController {
     @PostMapping("/centers")
     public ResponseEntity<?> addCenter(@RequestBody WasteCenter center) {
         center.setId(null); // let UUID generate
-        if (center.getActive() == null) center.setActive(true);
+        if (center.getActive () == null) center.setActive(true);
         WasteCenter saved = wasteCenterRepository.save(center);
         return ResponseEntity.status(201).body(saved);
     }

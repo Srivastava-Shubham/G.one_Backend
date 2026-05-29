@@ -61,7 +61,7 @@ public class AuthController {
         user.setUsername(req.getUsername());
         user.setPassword(passwordEncoder.encode(req.getPassword())); // hash password!
         user.setEmail(req.getEmail());
-        user.setFullName(req.getFullName());
+
         user.setPhone(req.getPhone());
         userRepository.save(user);
 

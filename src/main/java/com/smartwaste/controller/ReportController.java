@@ -38,7 +38,7 @@ public class ReportController {
             @AuthenticationPrincipal UserDetails userDetails) {
 
         User user = getUser(userDetails);
-        return ResponseEntity.ok(reportRepository.findByUserIdOrderByCreatedAtDesc(user.getId()));
+        return ResponseEntity.ok(reportRepository.findByUserOrderByCreatedAtDesc(user));
     }
 
     // POST /api/reports

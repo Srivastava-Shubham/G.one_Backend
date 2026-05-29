@@ -1,9 +1,8 @@
 package com.smartwaste.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,17 +19,25 @@ public class Report {
     @Column(nullable = false)
     private String description;
 
-    private double latitude;
-    private double longitude;
+    private Double latitude;
+    private Double longitude;
+    private String photoPath;
 
-    private String photoPath; // path to uploaded image file
-
-    private String status = "PENDING"; // PENDING, IN_PROGRESS, RESOLVED
-
+    @Column(nullable = false)
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // Link each report to the user who created it
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    // NEW: tracks where the report is in its lifecycle
+    @Column(nullable = false)
+    private String status = "Pending"; // Pending → Assigned → Resolved
+
+    // NEW: which waste center admin assigned this report to
+    private String assignedCenter;
+
+    // NEW: when admin assigned it
+    private LocalDateTime assignedAt;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 }

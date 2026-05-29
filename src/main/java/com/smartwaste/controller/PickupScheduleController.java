@@ -30,7 +30,7 @@ public class PickupScheduleController {
     public ResponseEntity<List<PickupSchedule>> getMyPickups(
             @AuthenticationPrincipal UserDetails userDetails) {
         User user = getUser(userDetails);
-        return ResponseEntity.ok(pickupRepository.findByUserIdOrderByCreatedAtDesc(user.getId()));
+        return ResponseEntity.ok(pickupRepository.findByUserOrderByPickupDateAsc(user));
     }
 
     // POST /api/pickups
