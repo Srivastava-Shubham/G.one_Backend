@@ -20,6 +20,22 @@ This is the Spring Boot backend for G.One. It handles all business logic — use
 
 ---
 
+🚀 Live Demo
+
+Citizen App (Flutter)
+
+🔗 https://appetize.io/app/b_kzda4v4gp5lws7xesndomvbljm
+
+Admin Dashboard
+
+🔗 https://gone-admin.vercel.app
+
+Backend API
+
+🔗 https://gonebackend-production.up.railway.app
+
+---
+
 ## 🗄️ Database Schema
 
 4 JPA entities mapped to H2 tables:
